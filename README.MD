@@ -13,7 +13,7 @@ El objetivo de esta práctica es desarrollar una mecánica de interacción en re
 
 Para ello, se ha desarrollado un minijuego basado en la manipulación y el encaje de figuras geométricas, utilizando las funcionalidades de agarre y física aprendidas durante la práctica anterior.
 
-## *Importante*
+## * Importante *
 **Para acceder al minijuego hay que acceder a la sala cubierta iluminada del escenario.**
 
 ## 2. Ficha de diseño de la mecánica
