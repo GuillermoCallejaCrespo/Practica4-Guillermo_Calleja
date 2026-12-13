@@ -95,12 +95,6 @@ Una vez que la figura se coloca correctamente, el sistema de ayuda deja de repet
 
 De esta manera, se proporciona asistencia al jugador sin mostrar simultáneamente ayudas de figuras con las que todavía no ha interactuado.
 
-## 5. Tabla de controles
-
-| Acción | Control del mando VR |
-|---|---|
-| Agarrar una figura | Man
-
 ## 5. Implementación técnica
 La mecánica se ha desarrollado mediante Blueprints en Unreal Engine 5.
 
