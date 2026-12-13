@@ -1,46 +1,140 @@
-# Práctica 3 – Interacción VR
+# Práctica 4 – Diseño de una experiencia de realidad virtual
 
-## Descripción del proyecto
+**Autor:** Guillermo Calleja  
+**Asignatura:** Dispositivos y Formatos  
+**Grado:** Diseño de Videojuegos  
+**Universidad:** Universidad de Burgos  
+**Motor:** Unreal Engine 5  
+**Tecnología:** Meta XR Plugin  
 
-Proyecto desarrollado en Unreal Engine utilizando la plantilla XR, cuyo objetivo es implementar diferentes minijuegos y elementos interactivos mediante realidad virtual, sistemas de agarre y físicas.
+## 1. Introducción
 
-## Funcionalidades implementadas
+El objetivo de esta práctica es desarrollar una mecánica de interacción en realidad virtual que permita a un usuario sin experiencia previa familiarizarse con el entorno virtual y superar el efecto novedad.
 
-### 1. Bolos
+Para ello, se ha desarrollado un minijuego basado en la manipulación y el encaje de figuras geométricas, utilizando las funcionalidades de agarre y física aprendidas durante la práctica anterior.
 
-- Implementación de una bola con un componente de agarre (`BP_GrabComponent`) para que el jugador pueda cogerla y manipularla.
-- Los bolos cuentan con físicas que permiten que sean derribados al recibir el impacto de la bola.
-- Interacción basada en el comportamiento físico de los objetos.
+**Importante** Para acceder al minijuego hay que acceder a la sala cubierta iluminada del escenario.
 
-### 2. Mr. Potato
+## 2. Ficha de diseño de la mecánica
 
-- Incorporación de las diferentes piezas del personaje: ojos, orejas, nariz y demás componentes.
-- Implementación de un collider en el cuerpo de Mr. Potato que permite detectar cuándo se introducen las piezas en su zona de interacción.
-- Cuando el jugador suelta una pieza dentro de dicho collider, esta queda unida al cuerpo mediante el sistema de agarre y acoplamiento de componentes (`Attach Actor To Component`).
-- Posibilidad de colocar y reorganizar las diferentes partes del personaje mediante interacción VR.
+### Nombre de la mecánica
 
-### 3. Wreck-It Ralph
+Encaja y aprende.
 
-- Implementación de objetos destructibles mediante el sistema de fractura de Unreal Engine (Chaos Destruction).
-- Utilización de Geometry Collections para dividir los objetos en diferentes fragmentos.
-- Configuración de la fractura mediante el método Uniform Voronoi.
-- Incorporación de una estatua y una piñata como elementos destructibles.
-- **Piñata:** se fractura correctamente al recibir un impacto, generando numerosos fragmentos.
-- **Estatua:** aunque se ha configurado su fractura y se generan los fragmentos, al recibir un impacto el objeto desaparece visualmente en lugar de mostrar correctamente la rotura. No he conseguido solucionar este comportamiento durante el desarrollo. Como la piñata se fractura bien, asumo que es un problema relacionado con la estatua.
+### Descripción
 
-### 4. Diana y dardos
+El jugador debe agarrar diferentes figuras geométricas y colocarlas en sus respectivos huecos. La experiencia se divide en dos zonas con una dificultad progresiva:
 
-- Incorporación de dos dianas con diferentes disposiciones dentro del escenario.
-- Sistema de detección de impactos mediante `On Component Hit`.
-- Los dardos quedan fijados a la diana al entrar en contacto con ella.
-- Sistema de puntuación acumulativa que aumenta 10 puntos por cada impacto.
-- Visualización de la puntuación directamente en la diana mediante un componente `TextRender`.
+- **Primera zona:** el jugador dispone de tres figuras geométricas (un cubo, una esfera y un cono) que debe encajar atendiendo únicamente a su forma.
+- **Segunda zona:** el jugador dispone de seis figuras distribuidas de manera más desordenada. En esta ocasión, debe identificar tanto la forma como el color correspondiente a cada figura.
 
-Se han implementado dos situaciones:
+Cada pieza tiene un único hueco válido.
 
-- **Diana horizontal:** un dardo cae automáticamente al comenzar la experiencia, mostrando el funcionamiento del impacto y la actualización de la puntuación.
-- **Diana vertical:** el jugador puede agarrar los dardos colocados en el suelo, acercarlos a la diana y soltarlos para que queden clavados y se contabilice la puntuación.
+### Acciones que enseña y orden de aprendizaje
 
-## Controles e interacción
+| Orden | Acción | Objetivo de aprendizaje |
+|---|---|---|
+| 1 | Identificar las figuras | Familiarizarse con el entorno virtual. |
+| 2 | Acercar la mano a una figura | Aprender a calcular distancias en realidad virtual. |
+| 3 | Agarrar la figura | Aprender a utilizar el botón de agarre del mando. |
+| 4 | Transportar y manipular la figura | Mejorar la coordinación y el control de los objetos. |
+| 5 | Soltar la figura en su hueco | Aprender a colocar objetos con precisión. |
+| 6 | Repetir el proceso con mayor dificultad | Consolidar las acciones aprendidas. |
 
-La interacción con los diferentes elementos se realiza mediante los sistemas de agarre de la plantilla XR, permitiendo recoger, manipular y soltar objetos dentro del entorno virtual.
+### Comunicación sin instrucciones escritas
+
+La mecánica está diseñada para que el jugador comprenda el objetivo sin necesidad de leer instrucciones.
+
+La correspondencia entre las figuras y sus huecos permite identificar visualmente dónde debe colocarse cada objeto. En la segunda zona, los colores proporcionan información adicional sobre la posición correcta de cada pieza.
+
+La distribución de los elementos y las ayudas luminosas orientan al jugador durante la experiencia.
+
+### Recompensas y feedback
+
+Cuando el jugador coloca correctamente una figura:
+
+- La figura queda unida al hueco correspondiente.
+- Se desactivan sus físicas para evitar que caiga.
+- Se activa una luz verde durante tres segundos, indicando que la acción se ha realizado correctamente.
+
+La recompensa consiste en el feedback visual inmediato y en la satisfacción de completar progresivamente el conjunto de figuras.
+
+### Duración estimada
+
+Entre 3 y 5 minutos, dependiendo de la experiencia previa del usuario con la realidad virtual y de su habilidad para manipular los objetos.
+
+### Transición a la experiencia principal
+
+El tutorial se considera completado cuando el jugador ha colocado correctamente las nueve figuras de las dos zonas.
+
+Una vez completada la actividad, el usuario habrá practicado las acciones básicas necesarias para afrontar una experiencia de realidad virtual más compleja.
+
+La transición a una experiencia principal se plantea como una posible integración posterior del prototipo.
+
+## 3. Posibles puntos de bloqueo
+
+| Problema | Solución o medida de diseño |
+|---|---|
+| El jugador no sabe qué debe hacer. | La correspondencia visual entre las figuras y sus huecos facilita la comprensión del objetivo. |
+| El jugador no encuentra el botón de agarre. | Las figuras se encuentran en una posición accesible que favorece la exploración de los controles. |
+| El jugador no identifica el hueco correcto. | Se activa una ayuda luminosa después de diez segundos desde el agarre de la figura. |
+| El jugador suelta accidentalmente una figura. | La figura mantiene sus propiedades físicas y puede volver a agarrarse. |
+| El jugador intenta encajar una figura en un hueco incorrecto. | La figura no queda fijada y el jugador puede volver a intentarlo. |
+| El jugador se aleja de la zona de interacción. | Las mesas agrupan los elementos necesarios para facilitar la orientación. |
+
+## 4. Sistema de ayudas
+
+Cada figura dispone de un sistema de ayuda independiente.
+
+Cuando el jugador agarra una figura, comienza una espera de diez segundos. Si transcurrido ese tiempo la figura todavía no se ha encajado correctamente, su hueco correspondiente comienza a parpadear.
+
+La luz de ayuda alterna entre un estado encendido y otro apagado cada 0,5 segundos.
+
+Una vez que la figura se coloca correctamente, el sistema de ayuda deja de repetirse.
+
+De esta manera, se proporciona asistencia al jugador sin mostrar simultáneamente ayudas de figuras con las que todavía no ha interactuado.
+
+## 5. Tabla de controles
+
+| Acción | Control del mando VR |
+|---|---|
+| Agarrar una figura | Man
+
+## 5. Implementación técnica
+La mecánica se ha desarrollado mediante Blueprints en Unreal Engine 5.
+
+Las principales funcionalidades implementadas son:
+
+- Agarre de objetos mediante BP_GrabComponent.
+- Simulación de físicas en las figuras geométricas.
+- Detección de solapamientos mediante Box Collision.
+- Comprobación del hueco correspondiente mediante Is Overlapping Actor.
+- Detección del momento en el que el jugador suelta una figura mediante On Dropped.
+- Unión de las figuras mediante Attach Actor To Component.
+- Feedback visual mediante Point Lights.
+- Activación de ayudas mediante el evento On Grabbed.
+- Control individual del estado de cada hueco mediante la variable booleana bEncajado.
+
+Cada figura dispone de una referencia a su hueco correspondiente, lo que permite controlar de manera independiente el encaje, las recompensas y las ayudas.
+
+## 6. Confort en realidad virtual
+
+Para favorecer la comodidad del usuario durante sus primeros minutos en realidad virtual, se han tenido en cuenta las siguientes medidas:
+
+- Ausencia de movimientos forzados de cámara.
+- Interacciones realizadas mediante movimientos naturales de las manos.
+- Objetos colocados sobre mesas para facilitar su manipulación.
+- Ausencia de instrucciones escritas próximas al campo de visión.
+- Aprendizaje progresivo de las interacciones.
+- Ausencia de límites de tiempo que penalicen al jugador.
+
+
+## 7. Mejoras implementadas
+
+- Incorporación de dos zonas con dificultad progresiva.
+- Identificación de las figuras mediante formas y colores.
+- Feedback visual inmediato al realizar una acción correcta.
+- Sistema de ayudas individualizado para cada figura.
+- Activación automática de las ayudas tras diez segundos.
+- Desactivación de las ayudas cuando se completa el encaje.
+- Diseño intuitivo sin necesidad de instrucciones escritas.
